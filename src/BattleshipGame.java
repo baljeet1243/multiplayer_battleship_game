@@ -1,8 +1,8 @@
-import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import javax.swing.*;
 
 /**
  * BattleshipGame.java - Main Entry Point
@@ -115,6 +115,7 @@ public class BattleshipGame extends JFrame {
         JPanel enemyBoardContainer = createBoardContainer("Enemy Waters", false);
         enemyBoardPanel = new GamePanel(enemyBoard, false, true);
         enemyBoardPanel.setCellClickListener(this::onEnemyBoardClicked);
+        enemyBoardContainer.add(enemyBoardPanel, BorderLayout.CENTER);
         boardsPanel.add(enemyBoardContainer);
         
         add(boardsPanel, BorderLayout.CENTER);
@@ -256,6 +257,12 @@ public class BattleshipGame extends JFrame {
         gameStarted = true;
         networkManager.sendReady();
         updateStatus();
+        
+        // Enable enemy board if it's our turn (host goes first)
+        if (isMyTurn) {
+            enemyBoardPanel.setInteractive(true);
+        }
+        
         logMessage("═══════════════════════════════════════");
         logMessage("GAME START!");
         logMessage(isMyTurn ? "It's your turn! Fire at the enemy board." : 
